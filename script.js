@@ -17,8 +17,19 @@ switch(getComputerChoice){
         computerChoice = "scissors"
 }
 
-console.log(computerChoice);
 // get user choice using prompt and save it 
+
+
+let getUserChoice = prompt("Enter your choice:").toLowerCase();
+let userChoice;
+
+if (getUserChoice === "paper" || getUserChoice === "rock" || getUserChoice === "scissors"){
+        userChoice = getUserChoice;
+    } else {
+        console.log("please Enter valid choice")
+    }
+
+console.log(userChoice);
 
 // provide the comditions to be meet to have a winner 
 
