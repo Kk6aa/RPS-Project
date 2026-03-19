@@ -31,15 +31,44 @@ function getUserChoice(){
      }
 }
 
-// declare players score 
+//the logic to play the entire game and declare the final winner
+function playGame(){
 
-let computerScore = 0;
-let userScore = 0;
+    let computerScore = 0;
+    let userScore = 0;
+    let round = 1;
 
-// provide the game logic decide a winner 
+    function playRound(userChoice, computerChoice){
+        switch(true){
+            case (userChoice === computerChoice):
+                console.log(`Tie! comptuer also chose ${computerChoice} ${userScore} - ${computerScore}`);
+                break;
+            case (userChoice === "rock" && computerChoice === "scissors"):
+            case (userChoice === "paper" && computerChoice === "rock"):
+            case (userChoice === "scissors" && computerChoice === "paper"):
+                userScore++;
+                console.log(`Player wins! ${userChoice} beats ${computerChoice}. ${userScore} - ${computerScore}`);
+                
+                break;
+            default:
+                computerScore++;
+                console.log(`Computer wins! ${computerChoice} beats ${userChoice}. ${userScore} - ${computerScore}`);
+                
+        }
+    }
 
+    for (let i = 0; i < 5; i++){
+        const userSelection = getUserChoice();
+        const computerSelection = getComputerChoice();
+        playRound(userSelection, computerSelection);
+        console.log(`Round ${round}`);
+        round++
+    }
+    if(userScore > computerScore){
+        console.log(`FINAL RESULT is ${userScore} - ${computerScore}. player wins the game`)
+    } else {
+        console.log(`FINAL RESULT is ${userScore} - ${computerScore}. computer wins the game`)
+    }
+}
 
-
-//play the game 
-
-// announce the winner 
+playGame();
