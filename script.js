@@ -1,37 +1,44 @@
 // get computer choice using math.random method and save it
-
-let getComputerChoice = Math.floor(Math.random() * 3);
-
-let computerChoice;
-
 // matching each random number with a choice 
 
-switch(getComputerChoice){
-    case 0:
-        computerChoice = "paper";
-        break;
-    case 1:
-        computerChoice = "rock";
-        break;
-    case 2:
-        computerChoice = "scissors"
+let computerChoice;
+function getComputerChoice(){
+
+    let getComputerChoice = Math.floor(Math.random() * 3);
+    switch(getComputerChoice){
+        case 0:
+            computerChoice = "paper";
+            break;
+        case 1:
+            computerChoice = "rock";
+            break;
+        case 2:
+            computerChoice = "scissors"
+    }
+    return computerChoice;
 }
 
 // get user choice using prompt and save it 
 
-
-let getUserChoice = prompt("Enter your choice:").toLowerCase();
 let userChoice;
+function getUserChoice(){
 
-if (getUserChoice === "paper" || getUserChoice === "rock" || getUserChoice === "scissors"){
-        userChoice = getUserChoice;
-    } else {
-        console.log("please Enter valid choice")
-    }
+    let getUserChoice = prompt("Enter your choice:").toLowerCase();
+    if(getUserChoice === "paper" || getUserChoice === "rock" || getUserChoice === "scissors"){
+        return userChoice = getUserChoice;
+     } else {
+         console.log("please Enter valid choice")
+     }
+}
 
-console.log(userChoice);
+// declare players score 
 
-// provide the comditions to be meet to have a winner 
+let computerScore = 0;
+let userScore = 0;
+
+// provide the game logic decide a winner 
+
+
 
 //play the game 
 
