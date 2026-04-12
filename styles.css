@@ -1,0 +1,141 @@
+/* Import a sleek, modern font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+/* Reset default browser margins */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Center everything and add a sleek dark gradient background */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Make the title pop with a gradient text effect */
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, #00e5ff, #00ff88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
+}
+
+/* Base styling for all buttons: Glassmorphism effect */
+button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 15px 40px;
+    margin: 15px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Individual Neon Button Hover Effects */
+.rock:hover {
+    background: #ff3366;
+    border-color: #ff3366;
+    box-shadow: 0 0 25px #ff3366;
+    transform: translateY(-5px) scale(1.05);
+}
+
+.paper:hover {
+    background: #00e5ff;
+    border-color: #00e5ff;
+    color: #0f2027; /* Dark text for better contrast */
+    box-shadow: 0 0 25px #00e5ff;
+    transform: translateY(-5px) scale(1.05);
+}
+
+.scissors:hover {
+    background: #00ff88;
+    border-color: #00ff88;
+    color: #0f2027; /* Dark text for better contrast */
+    box-shadow: 0 0 25px #00ff88;
+    transform: translateY(-5px) scale(1.05);
+}
+
+/* Make buttons feel "clickable" by shrinking slightly when pressed */
+button:active {
+    transform: translateY(2px) scale(0.95);
+}
+
+/* Game Info Displays */
+.round {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-top: 3rem;
+    color: #aaaaaa;
+    letter-spacing: 1px;
+}
+
+.display {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+    padding: 15px 30px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    min-height: 40px; /* Keeps the page from jumping when text is empty */
+    max-width: 80%;
+}
+
+/* The Grand Finale Display */
+.finalresult {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-top: 1.5rem;
+    color: #ffd700; /* Gold */
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    animation: pulse 2s infinite; /* Adds a breathing glow effect */
+}
+
+/* Keyframes for the final result glow animation */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.05); opacity: 1; text-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
+    100% { transform: scale(1); opacity: 0.9; }
+}
+
+.new {
+    /* Push it down away from the main gameplay elements */
+    margin-top: 40px; 
+    
+    /* Slightly smaller font than the play buttons */
+    font-size: 1.2rem; 
+    padding: 10px 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    
+    /* Give it a distinct neon purple theme */
+    border-color: #b142f5; 
+    color: #b142f5;
+}
+
+/* New Game Button Hover Effect */
+.new:hover {
+    background: #b142f5;
+    color: #ffffff;
+    box-shadow: 0 0 25px #b142f5;
+    transform: translateY(-5px) scale(1.05);
+}

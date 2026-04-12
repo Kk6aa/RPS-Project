@@ -19,6 +19,7 @@ function getComputerChoice(){
 }
 
 // get user choice using prompt and save it 
+const newGame = document.querySelector(".new")
 const rock = document.querySelector(".rock")
 const paper = document.querySelector(".paper")
 const scissors = document.querySelector(".scissors")
@@ -81,7 +82,17 @@ function getUserChoice(userChoice){
     round++;
 }
 
+function resetGame() {
+     computerScore = 0;
+     userScore = 0;
+     round = 1;
+
+     display.textContent = " "
+     rounds.textContent = " "
+     finalResult.textContent = " "
+}
+
 rock.addEventListener("click", () => getUserChoice("rock"))
 paper.addEventListener("click", () => getUserChoice("paper"))
 scissors.addEventListener("click", () => getUserChoice("scissors"))
-
+newGame.addEventListener("click", resetGame);
