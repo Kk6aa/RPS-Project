@@ -19,56 +19,69 @@ function getComputerChoice(){
 }
 
 // get user choice using prompt and save it 
-
-let userChoice;
-function getUserChoice(){
-
-    let getUserChoice = prompt("Enter your choice:").toLowerCase();
-    if(getUserChoice === "paper" || getUserChoice === "rock" || getUserChoice === "scissors"){
-        return userChoice = getUserChoice;
-     } else {
-         console.log("please Enter valid choice")
-     }
-}
+const rock = document.querySelector(".rock")
+const paper = document.querySelector(".paper")
+const scissors = document.querySelector(".scissors")
+const display = document.querySelector(".display")
+const rounds = document.querySelector(".round")
+const finalResult = document.querySelector(".finalresult")
+let computerScore = 0;
+let userScore = 0;
+let round = 1;
 
 //the logic to play the entire game and declare the final winner
-function playGame(){
 
-    let computerScore = 0;
-    let userScore = 0;
-    let round = 1;
 
     function playRound(userChoice, computerChoice){
         switch(true){
             case (userChoice === computerChoice):
-                console.log(`Tie! comptuer also chose ${computerChoice} ${userScore} - ${computerScore}`);
+                display.textContent = `Tie! comptuer also chose ${computerChoice} ${userScore} - ${computerScore}`
                 break;
             case (userChoice === "rock" && computerChoice === "scissors"):
             case (userChoice === "paper" && computerChoice === "rock"):
             case (userChoice === "scissors" && computerChoice === "paper"):
                 userScore++;
-                console.log(`Player wins! ${userChoice} beats ${computerChoice}. ${userScore} - ${computerScore}`);
-                
+                display.textContent = `Player wins! ${userChoice} beats ${computerChoice}. ${userScore} - ${computerScore}`
                 break;
             default:
                 computerScore++;
-                console.log(`Computer wins! ${computerChoice} beats ${userChoice}. ${userScore} - ${computerScore}`);
-                
+                display.textContent = `Computer wins! ${computerChoice} beats ${userChoice}. ${userScore} - ${computerScore}`   
         }
-    }
 
-    for (let i = 0; i < 5; i++){
-        const userSelection = getUserChoice();
-        const computerSelection = getComputerChoice();
-        playRound(userSelection, computerSelection);
-        console.log(`Round ${round}`);
-        round++
-    }
-    if(userScore > computerScore){
-        console.log(`FINAL RESULT is ${userScore} - ${computerScore}. player wins the game`)
-    } else {
-        console.log(`FINAL RESULT is ${userScore} - ${computerScore}. computer wins the game`)
-    }
+
+    // for (let i = 0; i < 5; i++){
+    //     const userSelection = getUserChoice();
+    //     playRound(userSelection, computerSelection);
+    //     rounds.textContent = `Round ${round}`
+    //     round++
+    // }
+    // if(userScore > computerScore){
+    //     finalResult.textContent = `FINAL RESULT is ${userScore} - ${computerScore}. player wins the game`
+    // } else {
+    //     finalResult.textContent = `FINAL RESULT is ${userScore} - ${computerScore}. computer wins the game`
+    // }
 }
 
-playGame();
+function getUserChoice(userChoice){
+
+    if (round > 5) return;
+    const computerSelection = getComputerChoice();
+    playRound(userChoice, computerSelection);
+    rounds.textContent = `Round ${round}`;
+    if (round === 5) {
+        if (userScore > computerScore) {
+            finalResult.textContent = `FINAL RESULT is ${userScore} - ${computerScore}. Player wins the game!`;
+        } else if (computerScore > userScore) {
+            finalResult.textContent = `FINAL RESULT is ${userScore} - ${computerScore}. Computer wins the game!`;
+        } else {
+            finalResult.textContent = `FINAL RESULT is ${userScore} - ${computerScore}. It's a total tie!`;
+        }
+    }
+    
+    round++;
+}
+
+rock.addEventListener("click", () => getUserChoice("rock"))
+paper.addEventListener("click", () => getUserChoice("paper"))
+scissors.addEventListener("click", () => getUserChoice("scissors"))
+
